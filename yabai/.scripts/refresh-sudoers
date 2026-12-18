@@ -1,0 +1,20 @@
+#!/bin/sh
+
+# Point the passwordless `sudo yabai --load-sa` rule at the installed yabai.
+# sudo matches the rule by the binary's SHA-256, so it must be rewritten
+# whenever the binary changes.
+
+set -eu
+
+yabai_path="$(command -v yabai)"
+yabai_hash="$(shasum -a 256 "$yabai_path" | cut -d ' ' -f 1)"
+
+rule_file="$(mktemp)"
+trap 'rm -f "$rule_file"' EXIT
+
+printf '%s ALL=(root) NOPASSWD: sha256:%s %s --load-sa\n' \
+  "$(id -un)" "$yabai_hash" "$yabai_path" > "$rule_file"
+
+# A sudoers file that fails to parse stops every sudo command working.
+visudo -cqf "$rule_file"
+sudo install -m 0440 -o root -g wheel "$rule_file" /private/etc/sudoers.d/yabai
