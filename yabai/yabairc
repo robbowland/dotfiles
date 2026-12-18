@@ -14,8 +14,8 @@ yabai -m signal --add event=window_focused action="sketchybar --trigger window_f
 yabai -m signal --add event=window_created action="sketchybar --trigger windows_on_spaces"
 yabai -m signal --add event=window_destroyed action="sketchybar --trigger windows_on_spaces"
 yabai -m signal --add event=window_destroyed active=yes action="$HOME/.config/yabai/.scripts/focus-after-window-destroyed"
-yabai -m signal --add event=window_created app="^Ghostty$" action="$HOME/.config/skhd/scripts/debounced-rebuild-bsp-grid 3"
-yabai -m signal --add event=window_destroyed app="^Ghostty$" action="$HOME/.config/skhd/scripts/debounced-rebuild-bsp-grid 3"
+yabai -m signal --add event=window_created app="^Rex$" action="$HOME/.config/skhd/scripts/debounced-rebuild-bsp-grid 3"
+yabai -m signal --add event=window_destroyed app="^Rex$" action="$HOME/.config/skhd/scripts/debounced-rebuild-bsp-grid 3"
 
 yabai -m config external_bar               all:40:0     \
                 mouse_follows_focus        off          \
@@ -54,7 +54,7 @@ yabai -m config --space 3 auto_balance on
 # Window Rules (fixed space positions)
 yabai -m rule --add app="^Logseq$" space=1 manage=off
 yabai -m rule --add app="^Zen( Browser)?$" space=2
-yabai -m rule --add app="^Ghostty$" space=3
+yabai -m rule --add app="^Rex$" space=3
 yabai -m rule --add app="^Zed$" space=4
 
 # Float Windows (names match the app's process name, anchored below)
