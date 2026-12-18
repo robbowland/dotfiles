@@ -1,0 +1,6 @@
+#!/bin/sh
+
+# The Homebrew service starts borders with no arguments, so it runs this file,
+# and this call sets the running instance's options. Run this file again to
+# apply a change. Black borders hide the shadow along each window's top edge.
+borders active_color=0xf0000000 inactive_color=0xf0000000 width=2.0 hidpi=on style=round order=above
