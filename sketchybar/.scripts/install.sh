@@ -1,8 +1,7 @@
 #!/bin/sh
 
 install_sketchybar() {
-  ensure_brew_tap felixkratz/formulae
-  brew_install_formulas sketchybar jq
+  brew_install_formulas felixkratz/formulae/sketchybar jq
 
   if [ -d "$HOME/.config/sketchybar/helper" ]; then
     (cd "$HOME/.config/sketchybar/helper" && make)

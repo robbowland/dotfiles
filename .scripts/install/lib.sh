@@ -92,10 +92,22 @@ ensure_brew_tap() {
 
 ######################################
 # Install Homebrew formulae only when
-# they are not already installed.
+# they are not already installed. Name
+# a third-party formula in full, as
+# user/repository/formula: Homebrew 6+
+# loads it only once that formula is
+# trusted, and a short name can match
+# formulae in several taps.
 ######################################
 brew_install_formulas() {
 	for formula in "$@"; do
+		case "$formula" in
+		*/*/*)
+			ensure_brew_tap "${formula%/*}"
+			brew trust --quiet --formula "$formula"
+			;;
+		esac
+
 		if brew list --formula "$formula" >/dev/null 2>&1; then
 			printf 'brew formula %s already installed\n' "$formula"
 		else
