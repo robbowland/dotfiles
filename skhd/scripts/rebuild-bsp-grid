@@ -36,7 +36,7 @@ fi
 
 space_info="$(
   printf '%s\n' "$space_json" |
-    jq -r '[.display, (if .label != "" then .label else (.index | tostring) end), .type] | @tsv'
+    jq -r '[.display, .index, .type] | @tsv'
 )"
 IFS='	' read -r display cache_space space_type <<EOF
 $space_info
