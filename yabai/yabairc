@@ -59,6 +59,9 @@ yabai -m rule --add app="^Zed$" space=4
 
 # Float Windows (names match the app's process name, anchored below)
 float_apps="Finder|System Settings|Calculator|Passwords|Proton Pass|ProtonVPN|Proton Mail Bridge"
+# Its red X hides the window instead of closing it, and yabai keeps a tile
+# for a hidden window until it next re-reads the space
+float_apps="$float_apps|Proton Mail"
 # Menu-bar utilities / launchers
 float_apps="$float_apps|Raycast|Monarch|TabTab|Homerow|Hyperkey|Ice|Caffeine|MiddleClick|Alcove|DockFix|Latest|QLMarkdown|Karabiner-Elements|Karabiner-EventViewer"
 # Small system apps
