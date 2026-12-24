@@ -1,0 +1,34 @@
+#!/bin/sh
+
+# Stop a push of a branch that conflicts with the remote's default branch,
+# since a pull request that can't merge starts no checks on GitHub.
+# git/config has Git run this before every push, with the remote's URL as $2
+# and, on stdin, a line for each ref: local ref, commit, remote ref, old commit.
+
+set -eu
+
+# A remote that gives no default branch is empty, or the push will fail too.
+git fetch --quiet --no-tags "$2" HEAD 2>/dev/null || exit 0
+
+blocked=0
+while read -r local_ref commit remote_ref _; do
+	[ "$local_ref" != "(delete)" ] || continue
+	case $remote_ref in refs/heads/*) ;; *) continue ;; esac
+
+	# 1 is a conflict. Any other failure is a merge Git can't try, as with a
+	# gh-pages branch that shares no history.
+	status=0
+	conflicts=$(git merge-tree --write-tree --name-only --no-messages FETCH_HEAD "$commit" 2>/dev/null) || status=$?
+	[ "$status" -eq 1 ] || continue
+
+	blocked=1
+	{
+		echo "Not pushed: ${remote_ref#refs/heads/} conflicts with $1's default branch in:"
+		echo "$conflicts" | sed '1d; s/^/  /' # the first line is the merged tree
+	} >&2
+done
+
+[ "$blocked" -eq 0 ] || {
+	echo "Rebase or merge first. To push as it is: git -c hook.merges-cleanly.enabled=false push" >&2
+	exit 1
+}

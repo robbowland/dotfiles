@@ -1,0 +1,6 @@
+# Git reads this file as well as ~/.gitconfig, which holds what belongs to one
+# machine, such as an identity.
+
+[hook "merges-cleanly"]
+	event = pre-push
+	command = ~/.config/git/hooks/merges-cleanly
